@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+ <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e9efff">
+<meta name="description" content="راز من؛ همراه شخصی چرخه قاعدگی">
+
+  <title>راز من | همراه چرخه تو</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">ر</span>
+      <span>
+        <b>راز من</b>
+        <small>همراه آرام تو</small>
+      </span>
+    </div>
+
+    <button id="lockBtn" class="icon-btn hidden" type="button">
+      🔒
+    </button>
+  </header>
+
+  <main>
+
+    <!-- صفحه ثبت نام اولیه -->
+
+    <section id="setupScreen" class="screen auth-card">
+
+      <div class="moon">🌙</div>
+
+      <p class="eyebrow">A LITTLE SPACE FOR YOU</p>
+
+      <h1>به راز من خوش اومدی</h1>
+
+      <p class="muted">
+        چند اطلاعات ساده وارد کن تا فضای شخصی‌ات آماده بشه.
+      </p>
+
+      <form id="setupForm" class="form">
+
+        <label>
+          اسم تو
+          <input
+            id="userName"
+            maxlength="30"
+            autocomplete="name"
+            placeholder="مثلاً پارگل"
+            required
+          >
+        </label>
+
+        <label>
+  تاریخ تولد
+
+  <div class="date-select">
+
+    <select id="birthDay" required>
+      <option value="">روز</option>
+    </select>
+
+    <select id="birthMonth" required>
+      <option value="">ماه</option>
+    </select>
+
+    <select id="birthYear" required>
+      <option value="">سال</option>
+    </select>
+
+  </div>
+
+  <input type="hidden" id="birthDate">
+</label>
+
+        <label>
+  اولین روز آخرین پریود
+
+  <div class="date-select">
+
+    <select id="periodDay" required>
+      <option value="">روز</option>
+    </select>
+
+    <select id="periodMonth" required>
+      <option value="">ماه</option>
+    </select>
+
+    <select id="periodYear" required>
+      <option value="">سال</option>
+    </select>
+
+  </div>
+
+  <input type="hidden" id="lastPeriod">
+</label>
+
+        <div class="two-col">
+
+          <label>
+            طول چرخه
+            <input
+              id="cycleLength"
+              type="number"
+              min="15"
+              max="60"
+              value="28"
+              required
+            >
+          </label>
+
+          <label>
+            مدت پریود
+            <input
+              id="periodLength"
+              type="number"
+              min="1"
+              max="15"
+              value="5"
+              required
+            >
+          </label>
+
+        </div>
+
+        <label>
+          رمز ورود
+          <input
+            id="setupPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+        </label>
+
+        <label>
+          تکرار رمز ورود
+          <input
+            id="confirmPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+        </label>
+
+        <p id="setupError" class="error"></p>
+
+        <button class="btn primary" type="submit">
+          ساخت فضای شخصی من
+        </button>
+
+      </form>
+
+      <p class="security-note">
+        اطلاعات شخصی با رمزنگاری روی همین دستگاه ذخیره می‌شوند.
+        رمزت را فراموش نکن؛ امکان بازیابی آن وجود ندارد.
+      </p>
+
+    </section>    <!-- صفحه ورود -->
+
+    <section id="loginScreen" class="screen auth-card hidden">
+
+      <div class="moon">🔐</div>
+
+      <p class="eyebrow">YOUR PRIVATE SPACE</p>
+
+      <h1>دوباره خوش اومدی</h1>
+
+      <p class="muted">
+        برای ورود، رمزت رو وارد کن.
+      </p>
+
+      <form id="loginForm" class="form">
+
+        <label>
+          رمز ورود
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <p id="loginError" class="error"></p>
+
+        <button class="btn primary" type="submit">
+          ورود به راز من
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- صفحه اصلی برنامه -->
+
+    <section id="mainScreen" class="hidden">
+
+
+      <!-- خانه -->
+
+      <section id="homeView" class="view">
+
+        <div class="welcome-card">
+
+          <div>
+            <p class="eyebrow">YOUR CYCLE, YOUR STORY</p>
+
+            <h1 id="greeting">سلام 🌷</h1>
+
+            <p id="homeMessage">
+              امروز بدنت چه داستانی برای گفتن داره؟
+            </p>
+          </div>
+
+          <div class="flower">✿</div>
+
+        </div>
+
+
+        <!-- وضعیت چرخه -->
+
+        <article class="cycle-card">
+
+          <div class="cycle-ring" id="cycleRing">
+
+            <div>
+              <strong id="cycleDay">—</strong>
+              <small>روز چرخه</small>
+            </div>
+
+          </div>
+
+          <div class="cycle-summary">
+
+            <span class="tag" id="phaseLabel">—</span>
+
+            <h2 id="cycleTitle">
+              چرخه فعلی
+            </h2>
+
+            <p id="nextPeriodLabel">
+              پریود بعدی: —
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- آمار چرخه -->
+
+        <div class="stats">
+
+          <article class="stat-card pink">
+            <small>پریود بعدی</small>
+            <strong id="statNext">—</strong>
+            <span id="statNextSub">تخمینی</span>
+          </article>
+
+          <article class="stat-card lilac">
+            <small>تخمک‌گذاری</small>
+            <strong id="statOvulation">—</strong>
+            <span>تخمینی</span>
+          </article>
+
+          <article class="stat-card mint">
+            <small>طول چرخه</small>
+            <strong id="statCycle">۲۸ روز</strong>
+            <span>میانگین تو</span>
+          </article>
+
+        </div>
+
+
+        <!-- ثبت احساس روزانه -->
+
+        <article class="panel">
+
+          <div class="panel-title">
+
+            <div>
+              <p class="eyebrow">DAILY CHECK-IN</p>
+              <h2>امروز چه احساسی داری؟</h2>
+            </div>
+
+            <span>♡</span>
+
+          </div>
+
+          <div class="moods" id="quickMoods">
+
+            <button type="button" data-mood="شاد">
+              😊
+              <small>شاد</small>
+            </button>
+
+            <button type="button" data-mood="آرام">
+              😌
+              <small>آرام</small>
+            </button>
+
+            <button type="button" data-mood="خسته">
+              😴
+              <small>خسته</small>
+            </button>
+
+            <button type="button" data-mood="حساس">
+              🥺
+              <small>حساس</small>
+            </button>
+
+            <button type="button" data-mood="مضطرب">
+              🌧️
+              <small>مضطرب</small>
+            </button>
+
+          </div>
+
+          <button class="btn soft full" data-go="diaryView">
+            رفتن به دفترچه
+          </button>
+
+        </article>
+
+
+        <!-- یادآوری -->
+
+        <article class="panel gentle">
+
+          <h3>یادآوری مهربانانه ✿</h3>
+
+          <p>
+            لازم نیست هر روز مثل روز قبل باشی.
+            به نشانه‌های بدنت گوش بده و با خودت مهربون‌تر باش.
+          </p>
+
+        </article>
+
+      </section>
+
+
+      <!-- تقویم اصلی -->
+
+      <section id="calendarView" class="view hidden">
+
+        <div class="page-head">
+
+          <p class="eyebrow">MONTHLY OVERVIEW</p>
+
+          <h1>تقویم چرخه</h1>
+
+          <p class="muted">
+            برای دیدن وضعیت هر روز، روی آن بزن.
+          </p>
+
+        </div>
+
+        <article class="panel">
+
+          <div class="calendar-toolbar">
+
+            <button id="prevMonth" class="icon-btn" type="button">
+              ›
+            </button>
+
+            <h2 id="monthTitle">—</h2>
+
+            <button id="nextMonth" class="icon-btn" type="button">
+              ‹
+            </button>
+
+          </div>
+
+
+          <div class="weekdays">
+            <span>ش</span>
+            <span>ی</span>
+            <span>د</span>
+            <span>س</span>
+            <span>چ</span>
+            <span>پ</span>
+            <span>ج</span>
+          </div>
+
+
+          <div id="calendarGrid" class="calendar-grid"></div>
+
+
+          <div class="legend">
+
+            <span>
+              <i class="period-dot"></i>
+              پریود
+            </span>
+
+            <span>
+              <i class="fertile-dot"></i>
+              باروری تخمینی
+            </span>
+
+            <span>
+              <i class="ovulation-dot"></i>
+              تخمک‌گذاری
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <article class="panel">
+
+          <p class="eyebrow">SELECTED DAY</p>
+
+          <h2 id="selectedDateTitle">—</h2>
+
+          <p id="selectedDayText" class="muted">
+            یک روز را انتخاب کن.
+          </p>
+
+          <button id="writeSelectedDay" class="btn soft">
+            ثبت یادداشت این روز
+          </button>
+
+        </article>
+
+      </section>      <!-- دفترچه شخصی -->
+
+      <section id="diaryView" class="view hidden">
+
+        <div class="page-head">
+          <p class="eyebrow">YOUR DAILY JOURNAL</p>
+          <h1>دفترچه شخصی من</h1>
+          <p class="muted">
+            حال و نشانه‌های بدنت رو بدون قضاوت ثبت کن.
+          </p>
+        </div>
+
+        <article class="panel">
+
+          <form id="diaryForm" class="form">
+
+            <label>
+              تاریخ یادداشت
+
+              <div class="date-field">
+                <input id="diaryDate" readonly required>
+                <button type="button" class="pick-date" data-picker="diaryDate">
+                  تقویم
+                </button>
+              </div>
+            </label>
+
+            <label>
+              حال امروز
+
+              <select id="diaryMood">
+                <option value="">انتخاب کن</option>
+                <option>شاد</option>
+                <option>آرام</option>
+                <option>خسته</option>
+                <option>حساس</option>
+                <option>مضطرب</option>
+                <option>غمگین</option>
+                <option>پرانرژی</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>علائم امروز</legend>
+
+              <div class="symptoms">
+                <label><input type="checkbox" value="دل‌درد"> دل‌درد</label>
+                <label><input type="checkbox" value="نفخ"> نفخ</label>
+                <label><input type="checkbox" value="سردرد"> سردرد</label>
+                <label><input type="checkbox" value="حساسیت سینه"> حساسیت سینه</label>
+                <label><input type="checkbox" value="خستگی"> خستگی</label>
+                <label><input type="checkbox" value="جوش"> جوش</label>
+                <label><input type="checkbox" value="ولع غذایی"> ولع غذایی</label>
+                <label><input type="checkbox" value="کمردرد"> کمردرد</label>
+              </div>
+            </fieldset>
+
+            <label>
+              یادداشت آزاد
+
+              <textarea
+                id="diaryNote"
+                rows="4"
+                placeholder="دوست داری امروز چه چیزی رو ثبت کنی؟"
+              ></textarea>
+            </label>
+
+            <p id="diaryFeedback" class="success" role="status"></p>
+
+            <button class="btn primary" type="submit">
+              ذخیره یادداشت
+            </button>
+
+          </form>
+
+        </article>
+
+        <div id="diaryEntries" class="entries"></div>
+
+      </section>
+
+
+      <!-- شناخت چرخه -->
+
+      <section id="insightsView" class="view hidden">
+
+        <div class="page-head">
+          <p class="eyebrow">UNDERSTAND YOUR BODY</p>
+          <h1>شناخت چرخه</h1>
+          <p class="muted">
+            آشنایی کوتاه با مرحله‌های چرخه قاعدگی.
+          </p>
+        </div>
+
+        <article class="panel phase">
+          <span>🌧️</span>
+          <div>
+            <h3>قاعدگی</h3>
+            <p>
+              در این مرحله خون‌ریزی اتفاق می‌افتد.
+              استراحت و توجه به نیازهای بدنت مهم است.
+            </p>
+          </div>
+        </article>
+
+        <article class="panel phase">
+          <span>🌱</span>
+          <div>
+            <h3>فولیکولی</h3>
+            <p>
+              بدن برای آزاد شدن تخمک آماده می‌شود.
+              انرژی و خلق‌وخو ممکن است تغییر کند.
+            </p>
+          </div>
+        </article>
+
+        <article class="panel phase">
+          <span>☀️</span>
+          <div>
+            <h3>تخمک‌گذاری</h3>
+            <p>
+              معمولاً حدود ۱۴ روز پیش از پریود بعدی رخ می‌دهد،
+              اما زمان آن متغیر است.
+            </p>
+          </div>
+        </article>
+
+        <article class="panel phase">
+          <span>🍂</span>
+          <div>
+            <h3>لوتئال</h3>
+            <p>
+              پس از تخمک‌گذاری تا شروع پریود بعدی ادامه دارد.
+            </p>
+          </div>
+        </article>
+
+        <div class="notice">
+          <b>یادآوری مهم</b>
+          <p>
+            پیش‌بینی‌ها تقریبی‌اند و ابزار تشخیص پزشکی
+            یا روش پیشگیری از بارداری نیستند.
+          </p>
+        </div>
+
+      </section>
+
+
+      <!-- تنظیمات -->
+
+      <section id="settingsView" class="view hidden">
+
+        <div class="page-head">
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h1>تنظیمات</h1>
+        </div>
+
+        <article class="panel">
+
+          <form id="settingsForm" class="form">
+
+            <label>
+              نام
+              <input id="settingsName" maxlength="30" required>
+            </label>
+
+            <label>
+              تاریخ تولد
+
+              <div class="date-field">
+                <input id="settingsBirth" readonly required>
+                <button type="button" class="pick-date" data-picker="settingsBirth">
+                  تقویم
+                </button>
+              </div>
+            </label>
+
+            <label>
+              آخرین پریود
+
+              <div class="date-field">
+                <input id="settingsLast" readonly required>
+                <button type="button" class="pick-date" data-picker="settingsLast">
+                  تقویم
+                </button>
+              </div>
+            </label>
+
+            <div class="two-col">
+
+              <label>
+                طول چرخه
+                <input id="settingsCycle" type="number" min="15" max="60" required>
+              </label>
+
+              <label>
+                مدت پریود
+                <input id="settingsPeriod" type="number" min="1" max="15" required>
+              </label>
+
+            </div>
+
+            <label>
+              رنگ برنامه
+
+              <select id="themeSelect">
+                <option value="ice">آبی یخی</option>
+                <option value="matcha">سبز ماچا</option>
+                <option value="lavender">بنفش پاستلی</option>
+              </select>
+            </label>
+
+            <button class="btn primary" type="submit">
+              ذخیره تغییرات
+            </button>
+
+          </form>
+
+          <div class="settings-actions">
+
+            <button id="exportData" class="btn soft" type="button">
+              خروجی گرفتن از اطلاعات
+            </button>
+
+            <button id="deleteData" class="btn danger" type="button">
+              حذف همه اطلاعات
+            </button>
+
+          </div>
+
+        </article>
+
+        <p class="security-note">
+          اطلاعات رمزنگاری‌شده روی همین دستگاه نگهداری می‌شوند.
+          با پاک شدن داده‌های مرورگر ممکن است اطلاعات از دست بروند.
+        </p>
+
+      </section>
+
+    </section>
+  </main>
+
+
+  <!-- منوی پایین برنامه -->
+
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="ناوبری اصلی">
+
+    <button class="active" data-view="homeView" type="button">
+      <span>⌂</span>
+      خانه
+    </button>
+
+    <button data-view="calendarView" type="button">
+      <span>▦</span>
+      تقویم
+    </button>
+
+    <button data-view="diaryView" type="button">
+      <span>✎</span>
+      دفترچه
+    </button>
+
+    <button data-view="insightsView" type="button">
+      <span>✧</span>
+      شناخت
+    </button>
+
+    <button data-view="settingsView" type="button">
+      <span>⚙</span>
+      تنظیمات
+    </button>
+
+  </nav>
+
+</div>
+
+
+<!-- پنجره انتخاب تاریخ شمسی -->
+
+<div id="dateModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <div>
+        <p class="eyebrow">PERSIAN CALENDAR</p>
+        <h2 id="pickerTitle">انتخاب تاریخ</h2>
+      </div>
+
+      <button id="closePicker" class="icon-btn" type="button" aria-label="بستن">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="picker-toolbar">
+
+      <button id="pickerPrev" class="icon-btn" type="button">›</button>
+
+      <h3 id="pickerMonthTitle">—</h3>
+
+      <button id="pickerNext" class="icon-btn" type="button">‹</button>
+
+    </div>
+
+
+    <div class="weekdays">
+      <span>ش</span>
+      <span>ی</span>
+      <span>د</span>
+      <span>س</span>
+      <span>چ</span>
+      <span>پ</span>
+      <span>ج</span>
+    </div>
+
+
+    <div id="pickerGrid" class="calendar-grid picker-grid"></div>
+
+
+    <div class="modal-actions">
+
+      <button id="cancelPicker" class="btn soft" type="button">
+        انصراف
+      </button>
+
+      <button id="confirmPicker" class="btn primary" type="button" disabled>
+        انتخاب این تاریخ
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- پیام‌های برنامه -->
+
+<div id="toast" class="toast" role="status"></div>
+
+
+<!-- فایل جاوااسکریپت -->
+
+<script src="app.js"></script>
+
+</body>
+</html>
